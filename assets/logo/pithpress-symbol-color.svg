@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">PithPress logo — full colour</title>
+  <g id="symbol">
+    <!-- Source frame (Convert Indigo) -->
+    <path fill="#5856D6" d="M 32 56 A 24 24 0 0 1 56 32 H 152 A 24 24 0 0 1 176 56 V 84 H 116 A 32 32 0 0 0 84 116 V 176 H 56 A 24 24 0 0 1 32 152 Z"/>
+    <!-- Compact output frame with pith cutout (Compress Blue) -->
+    <path fill="#007AFF" fill-rule="evenodd" d="M 104 124 A 20 20 0 0 1 124 104 H 204 A 20 20 0 0 1 224 124 V 204 A 20 20 0 0 1 204 224 H 124 A 20 20 0 0 1 104 204 Z M 144 152 A 8 8 0 0 1 152 144 H 176 A 8 8 0 0 1 184 152 V 176 A 8 8 0 0 1 176 184 H 152 A 8 8 0 0 1 144 176 Z"/>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">PithPress app icon</title>
+  <defs>
+    <linearGradient id="bg-grad" x1="16" y1="16" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A84FF"/>
+      <stop offset="100%" stop-color="#5856D6"/>
+    </linearGradient>
+  </defs>
+  <!-- macOS-style squircle tile -->
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#bg-grad)"/>
+  <!-- Dual Shift symbol scaled cleanly inside tile -->
+  <g transform="translate(28, 28) scale(0.78125)">
+    <path fill="#FFFFFF" fill-opacity="0.82" d="M 32 56 A 24 24 0 0 1 56 32 H 152 A 24 24 0 0 1 176 56 V 84 H 116 A 32 32 0 0 0 84 116 V 176 H 56 A 24 24 0 0 1 32 152 Z"/>
+    <path fill="#FFFFFF" fill-rule="evenodd" d="M 104 124 A 20 20 0 0 1 124 104 H 204 A 20 20 0 0 1 224 124 V 204 A 20 20 0 0 1 204 224 H 124 A 20 20 0 0 1 104 204 Z M 144 152 A 8 8 0 0 1 152 144 H 176 A 8 8 0 0 1 184 152 V 176 A 8 8 0 0 1 176 184 H 152 A 8 8 0 0 1 144 176 Z"/>
+  </g>
+</svg>
