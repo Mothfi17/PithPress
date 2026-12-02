@@ -1,0 +1,73 @@
+name: Build & Release Windows Portable
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Install FFmpeg (Windows Essentials)
+        shell: pwsh
+        run: |
+          $ffmpegZip = "$env:TEMP\ffmpeg.zip"
+          $ffmpegDir = "$env:TEMP\ffmpeg-extract"
+          Invoke-WebRequest -Uri "https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip" -OutFile $ffmpegZip
+          Expand-Archive -Path $ffmpegZip -DestinationPath $ffmpegDir -Force
+          $binDir = (Get-ChildItem -Path $ffmpegDir -Recurse -Filter "ffmpeg.exe" | Select-Object -First 1).DirectoryName
+          echo "$binDir" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          & "$binDir\ffmpeg.exe" -version | Select-Object -First 2
+
+      - name: Build PithPress Portable (.exe + ZIP)
+        run: python build_portable.py
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PithPress-Windows-Portable
+          path: dist/PithPress_Portable.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          $notesFile = "$env:TEMP\release_notes.md"
+          @'
+          ## PithPress — Windows Portable (.exe)
+
+          **Cara pakai (tanpa perlu install Python atau FFmpeg):**
+          1. Download **`PithPress_Portable.zip`** di bagian **Assets** di bawah ini.
+          2. Ekstrak seluruh isi ZIP ke satu folder (jangan jalankan langsung dari dalam ZIP).
+          3. Klik ganda **`PithPress.exe`** *(jika muncul pop-up Windows SmartScreen pada pemakaian pertama, klik **More info → Run anyway**)*.
+
+          **Termasuk dalam paket:**
+          - `PithPress.exe` (UI bergaya modern macOS Light & Dark Mode)
+          - FFmpeg & FFprobe bawaan (akselerasi GPU NVIDIA NVENC / Intel QuickSync / AMD AMF + fallback CPU)
+          - Dukungan penuh HEIC (iPhone), WEBP, PNG, JPG, PDF, MP4, MKV, MOV, WEBM, MP3
+          '@ | Set-Content -Path $notesFile -Encoding utf8
+
+          gh release create "$env:TAG_NAME" dist/PithPress_Portable.zip --title "PithPress $env:TAG_NAME (Windows Portable)" --notes-file $notesFile

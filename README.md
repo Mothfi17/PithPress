@@ -14,6 +14,14 @@
   <img src="https://img.shields.io/badge/License-MIT-30D158?style=flat-square" alt="MIT License" />
 </p>
 
+<p align="center">
+  <a href="https://github.com/Mothfi17/PithPress/releases/latest">
+    <img src="https://img.shields.io/badge/Download_for_Windows_(.exe_Portable)-Latest_Release-007AFF?style=for-the-badge&logo=windows&logoColor=white" alt="Download PithPress Portable for Windows" />
+  </a>
+</p>
+
+> **Langsung pakai (tanpa install Python/FFmpeg):** klik tombol **Download** di atas, unduh **`PithPress_Portable.zip`** di bagian *Assets*, ekstrak, lalu klik ganda **`PithPress.exe`**.
+
 ---
 
 ## Fitur Utama

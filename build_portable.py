@@ -51,6 +51,9 @@ def build() -> None:
 
     print(f"3/4 Menyalin ffmpeg.exe ke {bin_dir}...")
     shutil.copy2(ffmpeg_src, bin_dir / "ffmpeg.exe")
+    ffprobe_src = shutil.which("ffprobe") or str(Path(ffmpeg_src).with_name("ffprobe.exe"))
+    if ffprobe_src and Path(ffprobe_src).is_file():
+        shutil.copy2(ffprobe_src, bin_dir / "ffprobe.exe")
 
     # Add quick user guide inside portable folder
     readme_txt = out_app_dir / "BACA_DULU.txt"
